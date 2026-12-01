@@ -3871,15 +3871,9 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     }
     if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { try { fillHearGroups(); } catch {} };
     function speakWord(w, audioUrl) {
-      if ('speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(w);
-        u.lang = 'en-GB'; u.rate = 0.85;
-        const v = pickBritishFemale();
-        if (v) u.voice = v;
-        speechSynthesis.speak(u);
-      } else if (audioUrl) new Audio(audioUrl).play().catch(() => {});
-      else showToast('This browser cannot read words aloud.');
+      // Same voice as Dictionary look up: the recorded dictionary audio first, then the same female voice fallback
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      playAudioPronunciation(w, audioUrl);
     }
     function replayDictWord() { if (dict) { const w = dict.words[dict.i]; speakWord(w.word, w.audioUrl); $('hear-input').focus(); } }
 
@@ -3907,8 +3901,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       $('hear-miss-n').textContent = tg; $('hear-retest-row').style.display = tg ? '' : 'none';
       $('hear-hw-n').textContent = hw; $('hear-retest-hw-row').style.display = hw ? '' : 'none';
       const nx = getSavedWords().filter(w => w.retestNext).length; $('hear-next-n').textContent = nx; $('hear-next-s').style.display = nx === 1 ? 'none' : ''; $('hear-next-row').style.display = nx ? '' : 'none';
-      const voice = 'speechSynthesis' in window ? pickBritishFemale() : null;
-      $('hear-voice').textContent = voice ? `Voice: ${voice.name} (British English, female where the device has one)` : 'No British English voice was found on this device, so its default voice will be used.';
+      $('hear-voice').textContent = 'Voice: same as Dictionary look up (recorded pronunciation where available, otherwise the device\'s female voice).';
     }
     function markRetest(words, flag) {   // "Re-test this word next time": kept on the word until it has been asked in a test
       const bank = getSavedWords(), set = new Set(words.map(w => w.toLowerCase())); let changed = false;
