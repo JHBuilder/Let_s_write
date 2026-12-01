@@ -747,6 +747,12 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     .lw-code { letter-spacing: 0.35em; text-align: center; font-size: 1.4rem !important; }
     .lw-spinner { width: 28px; height: 28px; border: 3px solid var(--accent-light); border-top-color: var(--accent); border-radius: 50%; margin: 1.25rem auto; animation: lw-spin 0.8s linear infinite; }
     @keyframes lw-spin { to { transform: rotate(360deg); } }
+    body.no-banks .container > .bank-stack, body.no-banks #banks-fab, body.no-banks #sheet-backdrop { display: none !important; }
+    @media (min-width: 1181px) { body.no-banks .container { grid-template-columns: 200px minmax(0, 1fr); grid-template-areas: "goal goal" "nav main"; } }
+    .acc-grp { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-weight: 600; font-size: 0.9rem; flex-wrap: wrap; }
+    .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.1rem 1rem; margin: 0.25rem 0 0.5rem; }
+    .acc-grid label { font-size: 0.88rem; display: flex; gap: 0.4rem; align-items: center; padding: 0.15rem 0; font-weight: 400; }
+    .acc-none { padding: 1.5rem 1rem; text-align: center; color: var(--text-muted); }
 
     header { flex-wrap: wrap; gap: 0.6rem; }
     .lw-userbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
@@ -1606,6 +1612,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
 
     // Tab Switcher
     function switchTab(tab) {
+      if (!tabAllowed(tab)) { showToast('That part is switched off for your account.'); return; }
       ['lookup', 'snt', 'sense', 'affix', 'practise', 'idiom', 'opener', 'hear', 'stats', 'records', 'backup', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].forEach(t => {
         document.getElementById(t + '-view').style.display = t === tab ? 'block' : 'none';
         document.getElementById('tab-' + t + '-btn').classList.toggle('active', t === tab);
@@ -3617,6 +3624,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function showBank(name) {
       const ids = { words: 'word-bank-card', retry: 'retry-bank', cloze: 'cloze-bank', openers: 'opener-bank', idioms: 'idiom-bank', snt: 'snt-bank', sense: 'sense-bank', affix: 'affix-bank' };
       if (!ids[name]) name = 'words';
+      if (!bankAllowed(name)) { name = Object.keys(ids).find(bankAllowed); if (!name) return; }
       Object.entries(ids).forEach(([k, id]) => {
         document.getElementById(id).classList.toggle('active', k === name);
         document.getElementById('bank-tab-' + k).classList.toggle('active', k === name);
@@ -5879,6 +5887,41 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
         toast.classList.remove('show');
       }, 3000);
     }
+  
+    // ---------- Access: which parts of the app this account may use (the admin sets this for each user) ----------
+    // The list comes with the account from the server. It tidies the menus; it is not a security boundary.
+    var ACC_GROUPS = [
+      { id: 'learn', label: 'Record and Learn', items: [['tab:lookup', 'Look up new words'], ['tab:snt', 'Show not Tell'], ['tab:sense', 'Sensory Writing'], ['tab:affix', 'Prefix and Suffix'], ['tab:idiom', 'Input new idioms'], ['tab:opener', 'Input your Openers']] },
+      { id: 'play', label: 'Practice and Play', items: [['tab:practise', "Let's practise"], ['tab:hear', 'Hear and write'], ['tab:compound', 'Compound Match'], ['tab:syn', 'Antonym and Synonym'], ['tab:hom', 'Homograph'], ['tab:pfx', 'Prefix and Suffix (game)'], ['tab:sg', 'Show not Tell game'], ['tab:cz', 'Cloze']] },
+      { id: 'banks', label: 'Banks', items: [['bank:words', 'Word Bank'], ['bank:retry', "Let's try again"], ['bank:openers', 'Bank of Openers'], ['bank:idioms', 'Bank of Idiom'], ['bank:snt', 'Show not Tell Bank'], ['bank:sense', 'Bank of Sensory Writing'], ['bank:affix', 'Bank of Prefix and Suffix'], ['bank:cloze', 'Cloze Bank']] },
+      { id: 'admin', label: 'Admin tools', items: [['tab:stats', 'Stats'], ['tab:records', 'My Writing Records'], ['tab:backup', 'Back up and restore']] }
+    ];
+    var ACC_TABS = ['lookup', 'snt', 'sense', 'affix', 'idiom', 'opener', 'practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz', 'stats', 'records', 'backup'];
+    var ACC_BANKS = ['words', 'retry', 'openers', 'idioms', 'snt', 'sense', 'affix', 'cloze'];
+    var ACC_PANEL = { words: 'word-bank-card', retry: 'retry-bank', cloze: 'cloze-bank', openers: 'opener-bank', idioms: 'idiom-bank', snt: 'snt-bank', sense: 'sense-bank', affix: 'affix-bank' };
+    var lwAccess = null;   // null = everything; otherwise the list of ticked features
+    function accAllowed(f) { return lwAccess === null || lwAccess.includes(f); }
+    function tabAllowed(t) { return accAllowed('tab:' + t); }
+    function bankAllowed(b) { return accAllowed('bank:' + b); }
+    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); }
+    function applyAccess() {
+      const el = id => document.getElementById(id);
+      document.body.classList.toggle('no-banks', !ACC_BANKS.some(bankAllowed));
+      ACC_TABS.forEach(t => { const b = el('tab-' + t + '-btn'); if (b) b.style.display = tabAllowed(t) ? '' : 'none'; });
+      ACC_BANKS.forEach(k => { const b = el('bank-tab-' + k); if (b) b.style.display = bankAllowed(k) ? '' : 'none'; });
+      ['learn', 'play', 'admin'].forEach(g => { const n = el('nav-group-' + g); n.style.display = [...n.querySelectorAll('.side-btn')].some(b => b.style.display !== 'none') ? '' : 'none'; });
+      let none = el('acc-none');
+      const first = ACC_TABS.find(tabAllowed), cur = ACC_TABS.find(t => { const v = el(t + '-view'); return v && v.style.display === 'block'; });
+      if (!first) {
+        ACC_TABS.forEach(t => { const v = el(t + '-view'); if (v) v.style.display = 'none'; });
+        if (!none) { none = document.createElement('div'); none.id = 'acc-none'; none.className = 'acc-none'; none.textContent = 'Nothing has been switched on for your account yet. Please ask your teacher or the admin.'; document.querySelector('main').prepend(none); }
+        none.style.display = ''; return;
+      }
+      if (none) none.style.display = 'none';
+      if (!cur || !tabAllowed(cur)) switchTab(first);
+      const bk = ACC_BANKS.find(b => { const p = el(ACC_PANEL[b]); return p && p.classList.contains('active'); });
+      if (!bk || !bankAllowed(bk)) { const nb = ACC_BANKS.find(bankAllowed); if (nb) showBank(nb); }
+    }
   </script>
 
   <!-- ===== Login, accounts and cloud save (Supabase, free plan only) ===== -->
@@ -6114,10 +6157,11 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       screen('loading', 'Opening your account…');
       const { data: { user }, error: uErr } = await sb.auth.getUser();
       if (uErr || !user) { screen('login'); return; }
-      const { data: profile, error } = await sb.from('profiles').select('username, role').eq('id', user.id).single();
+      let { data: profile, error } = await sb.from('profiles').select('username, role, access').eq('id', user.id).single();
+      if (error) ({ data: profile, error } = await sb.from('profiles').select('username, role').eq('id', user.id).single());   // before the access column was added
       if (error) throw new Error('Your account could not be loaded. Has the setup SQL been run in Supabase? (' + error.message + ')');
       const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-      me = { id: user.id, username: profile.username, role: profile.role, aal2: aal?.currentLevel === 'aal2' };
+      me = { id: user.id, username: profile.username, role: profile.role, aal2: aal?.currentLevel === 'aal2', access: profile.role !== 'admin' && Array.isArray(profile.access) ? profile.access : null };   // null = everything
 
       if (me.role === 'pending') { el('lw-pending-name').textContent = me.username; screen('pending'); return; }
       if (me.role === 'admin' && !me.aal2) { await startEnrol(); return; }
@@ -6130,6 +6174,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
 
     function unlock() {
       unlocked = true;
+      window.lwSetAccess(me.access);
       document.body.classList.remove('lw-locked');
       el('lw-userbar').hidden = false;
       el('lw-who').textContent = me.username;
@@ -6245,8 +6290,12 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     async function openAdmin() {
       const body = openModal('Users');
       body.append(h('p', {}, 'Approve new accounts by changing "pending" to "pupil" or "teacher". Use Files to give someone JSON or CSV files.'));
-      const { data: users, error } = await sb.from('profiles').select('id, username, role, created_at').order('created_at', { ascending: false });
+      let accessReady = true;
+      let { data: users, error } = await sb.from('profiles').select('id, username, role, created_at, access').order('created_at', { ascending: false });
+      if (error) { accessReady = false; ({ data: users, error } = await sb.from('profiles').select('id, username, role, created_at').order('created_at', { ascending: false })); }
       if (error) throw error;
+      if (!accessReady) body.append(h('p', { style: 'color:var(--danger)' }, 'To choose what each user can see, run the access setup SQL once in Supabase (SQL Editor), then reopen this screen.'));
+      else body.append(h('p', {}, 'Use Access to choose which parts of the app a user can see. Until you change it, a user sees everything. Admins always see everything.'));
       const tbody = h('tbody');
       body.append(h('div', { class: 'lw-table-wrap' }, h('table', { class: 'lw-table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Username'), h('th', {}, 'Role'), h('th', {}, 'Joined'), h('th', {}, 'Actions'))), tbody)));
@@ -6260,6 +6309,9 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
           u.role = sel.value; tr.className = u.role === 'pending' ? 'lw-pending' : '';
           toast(`${u.username} is now ${u.role}`);
         }));
+        const accRow = h('tr', { hidden: true }, h('td', { colSpan: 4, class: 'lw-files' }));
+        const accLabel = () => 'Access' + (Array.isArray(u.access) ? ` (${u.access.length})` : '');
+        const accBtn = (!accessReady || u.role === 'admin') ? '' : h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => { accRow.hidden = !accRow.hidden; if (!accRow.hidden) renderAccessEditor(u, accRow.firstChild, accBtn, accLabel); } }, accLabel());
         const filesRow = h('tr', { hidden: true }, h('td', { colSpan: 4, class: 'lw-files' }));
         const filesBtn = h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => run(async () => {
           filesRow.hidden = !filesRow.hidden; if (!filesRow.hidden) await renderUserFiles(u, filesRow.firstChild);
@@ -6272,9 +6324,41 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
           if (e2) throw e2;
           toast(`${u.username} deleted`); await openAdmin();
         }) }, 'Delete');
-        tr.append(h('td', {}, u.username), h('td', {}, sel), h('td', {}, new Date(u.created_at).toLocaleDateString('en-GB')), h('td', {}, h('span', { class: 'lw-actions' }, filesBtn, delBtn)));
-        tbody.append(tr, filesRow);
+        tr.append(h('td', {}, u.username), h('td', {}, sel), h('td', {}, new Date(u.created_at).toLocaleDateString('en-GB')), h('td', {}, h('span', { class: 'lw-actions' }, accBtn, filesBtn, delBtn)));
+        tbody.append(tr, accRow, filesRow);
       });
+    }
+    function renderAccessEditor(u, cell, btn, label) {
+      const groups = window.ACC_GROUPS, boxes = [];
+      const full = h('input', { type: 'radio', name: 'acc-mode-' + u.id }), custom = h('input', { type: 'radio', name: 'acc-mode-' + u.id });
+      const cur = Array.isArray(u.access) ? u.access : null;
+      full.checked = cur === null; custom.checked = cur !== null;
+      const grid = h('div', {});
+      const sync = () => { grid.style.opacity = custom.checked ? '' : '0.45'; boxes.forEach(b => { b.disabled = !custom.checked; }); };
+      full.addEventListener('change', sync); custom.addEventListener('change', sync);
+      groups.forEach(g => {
+        const mine = [];
+        const all = h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => { custom.checked = true; sync(); mine.forEach(b => { b.checked = true; }); } }, 'All');
+        const none = h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => { custom.checked = true; sync(); mine.forEach(b => { b.checked = false; }); } }, 'None');
+        grid.append(h('div', { class: 'acc-grp' }, g.label, all, none));
+        grid.append(h('div', { class: 'acc-grid' }, g.items.map(([f, n]) => {
+          const cb = h('input', { type: 'checkbox' }); cb.dataset.f = f; cb.checked = cur ? cur.includes(f) : true; boxes.push(cb); mine.push(cb);
+          return h('label', {}, cb, n);
+        })));
+      });
+      const note = h('p', { class: 'lw-msg', role: 'status' });
+      const save = h('button', { type: 'button', class: 'lw-btn lw-small', onclick: () => run(async () => {
+        const list = full.checked ? null : boxes.filter(b => b.checked).map(b => b.dataset.f);
+        const { error } = await sb.rpc('set_access', { target: u.id, new_access: list });
+        if (error) throw error;
+        u.access = list; btn.textContent = label();
+        note.classList.add('lw-ok'); note.textContent = list === null ? `${u.username} can see everything.` : `Saved: ${u.username} can use ${list.length} thing(s). They see the change next time they log in or reload.`;
+      }) }, 'Save access');
+      cell.replaceChildren(
+        h('label', { style: 'display:flex;gap:0.4rem;align-items:center;font-weight:600' }, full, `Everything (default) for ${u.username}`),
+        h('label', { style: 'display:flex;gap:0.4rem;align-items:center;font-weight:600' }, custom, 'Only what I tick below'),
+        grid, h('div', {}, save), note);
+      sync();
     }
     async function renderUserFiles(u, cell) {
       cell.replaceChildren(h('p', {}, 'Loading…'));
