@@ -1640,7 +1640,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       if (tab === 'cz') czSetup();
       if (tab === 'sg') showBank('snt');
       const bank = { lookup: 'words', idiom: 'idioms', opener: 'openers', snt: 'snt', sense: 'sense', affix: 'affix' }[tab]; if (bank) showBank(bank);
-      if (tab === 'practise') { fillPractiseList(); if (!currentPractiseWord) pickRandomWord(); }
+      if (tab === 'practise') { ensurePractiseMode(); fillPractiseList(); if (!currentPractiseWord) pickRandomWord(); }
     }
 
     searchForm.addEventListener('submit', async (e) => {
@@ -3639,6 +3639,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     // ---------- Daily writing target: sentences saved today versus the target ----------
     const GOAL_KEY = 'lets_write_daily', GOAL_DEFAULT = { words: 5, idioms: 5, openers: 5, snt: 5 };
     const GOAL_NAMES = { words: 'Words', idioms: 'Idioms', openers: 'Openers', snt: 'Show Not Tell' };
+    const GOAL_FEATURE = { words: 'tab:lookup', idioms: 'tab:idiom', openers: 'tab:opener', snt: 'tab:snt' };   // a goal shows only when the matching part of the app is switched on for this user
 
     function goalData() {
       try { const d = JSON.parse(localStorage.getItem(GOAL_KEY) || '{}'); return { targets: { ...GOAL_DEFAULT, ...(d.targets || {}) }, log: d.log || {} }; }
@@ -3651,7 +3652,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function todayKey() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
     function goalProgress() {
       const d = goalData(), day = d.log[todayKey()] || {};
-      return Object.keys(GOAL_DEFAULT).map(k => { const done = (day[k] || []).length, target = Math.max(0, parseInt(d.targets[k], 10) || 0); return { k, done, target, left: Math.max(0, target - done) }; });
+      return Object.keys(GOAL_DEFAULT).filter(k => accAllowed(GOAL_FEATURE[k])).map(k => { const done = (day[k] || []).length, target = Math.max(0, parseInt(d.targets[k], 10) || 0); return { k, done, target, left: Math.max(0, target - done) }; });
     }
     // ----- Let's try again: every wrong answer from the Practice and Play games -----
     const TRY_KEY = 'lets_write_tryagain';
@@ -3788,17 +3789,20 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function renderGoalBar() {
       const el = document.getElementById('daily-goal');
       if (!el) return;
-      const pr = goalProgress(), left = pr.reduce((n, p) => n + p.left, 0), total = pr.reduce((n, p) => n + p.target, 0);
+      const pr = goalProgress();
+      el.style.display = pr.length ? '' : 'none';   // nothing granted that has a goal: no goal bar
+      if (!pr.length) { el.innerHTML = ''; return; }
+      const left = pr.reduce((n, p) => n + p.left, 0), total = pr.reduce((n, p) => n + p.target, 0);
       const done = pr.reduce((n, p) => n + Math.min(p.done, p.target), 0), pct = total ? Math.round(done / total * 100) : 100;
       el.innerHTML = `
         <div class="goal-main">
           <div><strong>Today's writing goal</strong><div class="goal-left">${total === 0 ? 'No daily target set' : left === 0 ? '🎉 All tasks done for today!' : `${left} task${left === 1 ? '' : 's'} left to do today`}</div></div>
           <div class="goal-chips">${pr.filter(p => p.target).map(p => `<span class="goal-chip${p.done >= p.target ? ' done' : ''}">${GOAL_NAMES[p.k]} ${Math.min(p.done, 99)}/${p.target}${p.done >= p.target ? ' ✓' : ''}</span>`).join('')}</div>
-          <button type="button" onclick="switchTab('practise')">${left ? 'Practise now' : 'Keep practising'}</button>
+          ${tabAllowed('practise') ? `<button type="button" onclick="switchTab('practise')">${left ? 'Practise now' : 'Keep practising'}</button>` : ''}
         </div>
         <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>`;
     }
-    function fillGoalForm() { const t = goalData().targets; Object.keys(GOAL_DEFAULT).forEach(k => { document.getElementById('goal-' + k).value = t[k]; }); }
+    function fillGoalForm() { const t = goalData().targets; Object.keys(GOAL_DEFAULT).forEach(k => { const i = document.getElementById('goal-' + k); i.value = t[k]; i.parentElement.style.display = accAllowed(GOAL_FEATURE[k]) ? '' : 'none'; }); }
     function saveGoals() {
       const d = goalData();
       Object.keys(GOAL_DEFAULT).forEach(k => { d.targets[k] = Math.min(50, Math.max(0, parseInt(document.getElementById('goal-' + k).value, 10) || 0)); });
@@ -5899,11 +5903,25 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     var ACC_TABS = ['lookup', 'snt', 'sense', 'affix', 'idiom', 'opener', 'practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz', 'stats', 'records', 'backup'];
     var ACC_BANKS = ['words', 'retry', 'openers', 'idioms', 'snt', 'sense', 'affix', 'cloze'];
     var ACC_PANEL = { words: 'word-bank-card', retry: 'retry-bank', cloze: 'cloze-bank', openers: 'opener-bank', idioms: 'idiom-bank', snt: 'snt-bank', sense: 'sense-bank', affix: 'affix-bank' };
+    var PRACTISE_NEEDS = { words: ['tab:lookup'], idioms: ['tab:idiom'], openers: ['tab:opener'], sntp: ['tab:snt'], sensep: ['tab:sense'], novel: ['tab:lookup', 'tab:idiom', 'tab:snt'] };   // Nifty Novelist draws on words, idioms and Show not Tell phrases, so any one is enough
+    function practiseModeAllowed(m) { return (PRACTISE_NEEDS[m] || []).some(accAllowed); }
+    function updatePractiseModes() {
+      const list = Object.keys(PRACTISE_NEEDS), ok = list.filter(practiseModeAllowed);
+      list.forEach(m => { const b = document.getElementById('mode-' + m + '-btn'); if (b) b.style.display = ok.includes(m) ? '' : 'none'; });
+      let note = document.getElementById('practise-none');
+      if (!note) { const c = document.querySelector('#practise-view .practise-controls'); if (c) { note = document.createElement('p'); note.id = 'practise-none'; note.className = 'origin'; note.textContent = 'No practice options are switched on for your account yet. Please ask your teacher or the admin.'; c.prepend(note); } }
+      if (note) note.style.display = ok.length ? 'none' : '';
+    }
+    function ensurePractiseMode() {   // move to a granted option when the current one is switched off
+      updatePractiseModes();
+      if (typeof synTask !== 'undefined' && synTask) return;
+      if (!practiseModeAllowed(practiseMode)) { const f = Object.keys(PRACTISE_NEEDS).find(practiseModeAllowed); if (f) setPractiseMode(f); }
+    }
     var lwAccess = null;   // null = everything; otherwise the list of ticked features
-    function accAllowed(f) { return lwAccess === null || lwAccess.includes(f); }
+    function accAllowed(f) { return lwAccess == null || lwAccess.includes(f); }   // also true while the page is still loading (lwAccess not yet set)
     function tabAllowed(t) { return accAllowed('tab:' + t); }
     function bankAllowed(b) { return accAllowed('bank:' + b); }
-    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); }
+    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); updatePractiseModes(); renderGoalBar(); fillGoalForm(); }
     function applyAccess() {
       const el = id => document.getElementById(id);
       document.body.classList.toggle('no-banks', !ACC_BANKS.some(bankAllowed));
