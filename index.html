@@ -5827,10 +5827,21 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
 
           if (Array.isArray(importedWords) && importedWords.length > 0) {
             const currentWords = getSavedWords();
-            let addedCount = 0;
+            let addedCount = 0, updatedCount = 0;
 
             importedWords.forEach(item => {
-              if (item.word && !currentWords.some(w => w.word.toLowerCase() === item.word.toLowerCase())) {
+              const have = item.word && currentWords.find(w => w.word.toLowerCase() === item.word.toLowerCase());
+              if (have) {   // already in the bank: add any categories (ticks) and extras from the file, never remove anything
+                let changed = false;
+                const t = have.wordTags || (have.wordTags = {});
+                Object.keys(item.wordTags || {}).forEach(k => { if (item.wordTags[k] && !t[k]) { t[k] = true; changed = true; } });
+                ['homophoneWord', 'feelingCategory', 'basicWord', 'userExemplar'].forEach(k => { if (item[k] && !have[k]) { have[k] = item[k]; changed = true; } });
+                if (Array.isArray(item.synonyms) && item.synonyms.length && !(have.synonyms || []).length) { have.synonyms = item.synonyms.slice(0, 3); changed = true; }
+                if (Array.isArray(item.antonyms) && item.antonyms.length && !(have.antonyms || []).length) { have.antonyms = item.antonyms.slice(0, 2); changed = true; }
+                if (item.misspelt && !have.misspelt) { have.misspelt = true; changed = true; }
+                if (item.hearMiss && !have.hearMiss) { have.hearMiss = item.hearMiss; changed = true; }
+                if (changed) updatedCount++;
+              } else if (item.word) {
                 currentWords.push({
                   word: item.word,
                   partOfSpeech: item.partOfSpeech || 'N/A',
@@ -5848,7 +5859,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
             });
 
             saveSavedWords(currentWords);
-            showToast(`Imported ${addedCount} new word(s)`);
+            showToast(`Imported ${addedCount} new word(s)` + (updatedCount ? `, updated categories on ${updatedCount} existing word(s)` : ''));
           } else {
             showToast("No valid word data found in file");
           }
