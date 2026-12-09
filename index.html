@@ -782,6 +782,63 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     .lw-file-meta { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; font-weight: 400; }
     .lw-form-row { display: flex; flex-direction: column; gap: 0.5rem; max-width: 360px; }
     .lw-form-row input { padding: 0.65rem 0.8rem; font-size: 1rem; border: 1px solid var(--border-color); border-radius: 8px; }
+
+    /* ===== Game look (friendly colours, rounded type, chunky buttons) and the Home screen ===== */
+    :root { --bg-primary: #f4f6ff; --accent: #5b4bdb; --accent-hover: #4a3bc4; --accent-light: #eeebff; --border-color: #dcdff2; --radius: 16px; --lwg-orange: #f97316; --lwg-green: #16a34a; --lwg-blue: #2563eb; --lwg-gold: #f5b301; }
+    html { font-size: 106.25%; }
+    * { font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .card { box-shadow: 0 6px 18px -6px rgba(60, 50, 140, 0.16); }
+    input[type="text"]:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(91, 75, 219, 0.22); }
+    main button:not(.secondary):not(.audio-btn):not(.danger):not(.lwg-tile):not(.lwg-plain), .goal-bar button { border-radius: 14px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2); }
+    main button:not(.secondary):not(.audio-btn):not(.danger):not(.lwg-tile):not(.lwg-plain):active, .goal-bar button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2); }
+    .brand h1 { font-weight: 800; }
+    .badge, .goal-chip { border-radius: 999px; }
+    .goal-fill { background: linear-gradient(90deg, #7c6cf0, #22c55e); }
+    .lwg-head { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; margin-right: 0.75rem; }
+    .lwg-head button { background: var(--accent-light); color: var(--accent); box-shadow: none; padding: 0.35rem 0.7rem; border-radius: 999px; font-weight: 800; min-height: 38px; }
+    .lwg-head button:hover { background: #e2dcff; }
+    #lwg-xp { position: fixed; left: 50%; bottom: 4.2rem; transform: translate(-50%, 20px); background: #1f2937; color: #fff; padding: 0.55rem 1.1rem; border-radius: 999px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 1100; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); max-width: 92vw; text-align: center; }
+    #lwg-xp.show { opacity: 1; transform: translate(-50%, 0); }
+    #lwg-pop { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 1200; background: rgba(30, 27, 75, 0.45); padding: 1rem; }
+    #lwg-pop.show { display: flex; }
+    .lwg-pop-card { background: #fff; border-radius: 24px; padding: 1.6rem 2rem; text-align: center; max-width: 360px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); animation: lwgPop 0.45s cubic-bezier(.2, 1.4, .4, 1); }
+    .lwg-pop-card .big { font-size: 4rem; line-height: 1.1; }
+    .lwg-pop-card h2 { color: var(--accent); margin: 0.3rem 0; }
+    .lwg-conf { position: fixed; top: -2rem; font-size: 1.6rem; z-index: 1210; pointer-events: none; animation: lwgFall 2.4s linear forwards; }
+    @keyframes lwgPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes lwgFall { to { transform: translateY(110vh) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .lwg-pop-card { animation: none; } .lwg-conf { display: none; } #lwg-xp { transition: none; } }
+    .lwg-hero { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; background: linear-gradient(135deg, #ede9ff, #e0f2fe); border-radius: 20px; padding: 1.1rem 1.25rem; margin-bottom: 1.1rem; }
+    .lwg-mascot { font-size: 3.4rem; line-height: 1; background: #fff; border-radius: 50%; width: 5rem; height: 5rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1); flex: none; }
+    .lwg-hero-main { flex: 1 1 220px; min-width: 0; }
+    .lwg-hero h2 { font-size: 1.35rem; margin: 0; }
+    .lwg-lvl { color: var(--text-muted); font-weight: 700; margin: 0.1rem 0 0.5rem; }
+    .lwg-bar { height: 16px; background: #fff; border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12); }
+    .lwg-bar > div { height: 100%; background: linear-gradient(90deg, #f5b301, #f97316); border-radius: 999px; transition: width 0.6s; }
+    .lwg-xp-line { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .lwg-streak { text-align: center; background: #fff; border-radius: 16px; padding: 0.6rem 1rem; min-width: 96px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08); }
+    .lwg-streak .n { font-size: 1.9rem; font-weight: 900; color: var(--lwg-orange); line-height: 1.1; }
+    .lwg-streak small { display: block; color: var(--text-muted); }
+    .lwg-quest { border: 2px dashed #c4b5fd; background: #faf8ff; border-radius: 18px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .lwg-quest .q-main { flex: 1 1 220px; }
+    .lwg-quest h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+    .lwg-sec { font-size: 1rem; font-weight: 800; margin: 1.1rem 0 0.55rem; color: var(--text-main); }
+    .lwg-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+    button.lwg-tile { flex-direction: column; justify-content: center; text-align: center; gap: 0.3rem; min-height: 112px; padding: 0.9rem 0.6rem; color: #fff; font-size: 1rem; font-weight: 800; border-radius: 20px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22); line-height: 1.2; }
+    button.lwg-tile .em { font-size: 2.2rem; line-height: 1; }
+    button.lwg-tile:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    button.lwg-tile:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22); }
+    .lwg-tile.vocab { background: #3b82f6; } .lwg-tile.write { background: #16a34a; } .lwg-tile.listen { background: #f97316; } .lwg-tile.logic { background: #8b5cf6; } .lwg-tile.me { background: #64748b; }
+    .lwg-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.6rem; }
+    .lwg-badge { text-align: center; background: #fff7d6; border: 2px solid #f5d76e; border-radius: 16px; padding: 0.6rem 0.3rem; font-size: 0.8rem; font-weight: 700; }
+    .lwg-badge .em { font-size: 2rem; display: block; }
+    .lwg-badge.locked { background: #f1f5f9; border-color: #e2e8f0; color: #94a3b8; }
+    .lwg-badge.locked .em { filter: grayscale(1); opacity: 0.45; }
+    .lwg-badge small { display: block; font-weight: 500; font-size: 0.72rem; margin-top: 0.15rem; }
+    body.on-home #daily-goal { display: none !important; }
+    .toast:not(.show) { transform: translateY(300%); }
+    @media (max-width: 700px) { .lwg-head .lwg-chip-text { display: none; } .lwg-tiles { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body class="lw-locked">
@@ -877,6 +934,10 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       <h1>Let's write!</h1>
       <span>v1.3</span>
     </div>
+    <div class="lwg-head" id="lwg-head">
+      <button type="button" id="lwg-chip" onclick="switchTab('home')" aria-label="Go to my home screen"></button>
+      <button type="button" id="lwg-snd" onclick="LWG.toggleSound()" aria-label="Sound on or off" title="Sound on or off">🔊</button>
+    </div>
     <div id="lw-userbar" class="lw-userbar" hidden>
       <span id="lw-sync" class="lw-sync" aria-live="polite"></span>
       <button type="button" class="lw-btn lw-plain lw-small" id="lw-files-btn" hidden>My files</button>
@@ -894,6 +955,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
 
     <nav class="card side-nav" id="side-nav" aria-label="Main menu">
       <button type="button" class="nav-toggle" id="nav-toggle" onclick="toggleNav()" aria-expanded="false">☰ Menu <span id="nav-current">Look up new words</span></button>
+      <button type="button" class="side-btn" id="tab-home-btn" onclick="switchTab('home')">🏠 Home</button>
       <div class="nav-group" id="nav-group-learn">
         <button type="button" class="nav-group-btn" onclick="toggleNavGroup('learn')" aria-expanded="true">RECORD and LEARN <span class="nav-caret">▾</span></button>
         <div class="nav-group-items">
@@ -929,6 +991,8 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     </nav>
 
     <main class="card">
+      <!-- Home: level, streak, today's mission, games and badges -->
+      <div id="home-view" style="display: none;"></div>
       <!-- Tab 1: Look up View -->
       <div id="lookup-view">
         <form class="search-box" id="search-form">
@@ -1563,6 +1627,8 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
   </div>
 
   <div id="toast" class="toast">Action completed successfully</div>
+  <div id="lwg-xp" role="status" aria-live="polite"></div>
+  <div id="lwg-pop" role="dialog" aria-live="polite" aria-label="Well done" onclick="LWG.closePop()"><div class="lwg-pop-card" id="lwg-pop-card"></div></div>
 
   <script>
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1613,10 +1679,12 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     // Tab Switcher
     function switchTab(tab) {
       if (!tabAllowed(tab)) { showToast('That part is switched off for your account.'); return; }
-      ['lookup', 'snt', 'sense', 'affix', 'practise', 'idiom', 'opener', 'hear', 'stats', 'records', 'backup', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].forEach(t => {
+      ['home', 'lookup', 'snt', 'sense', 'affix', 'practise', 'idiom', 'opener', 'hear', 'stats', 'records', 'backup', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].forEach(t => {
         document.getElementById(t + '-view').style.display = t === tab ? 'block' : 'none';
         document.getElementById('tab-' + t + '-btn').classList.toggle('active', t === tab);
       });
+      document.body.classList.toggle('on-home', tab === 'home');
+      if (tab === 'home' && window.LWG) LWG.renderHome();
       if (tab !== 'hear') leaveHear();
       if (tab !== 'compound') leaveCompound();
       if (tab !== 'syn' && !(tab === 'practise' && synTask)) leaveSyn();
@@ -1634,7 +1702,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       if (tab === 'affix') renderAffix();
       if (tab === 'pfx' && !pfx) pfxSetup();
       toggleNav(false); toggleBanks(false);
-      document.body.classList.toggle('play-mode', ['practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].includes(tab));
+      document.body.classList.toggle('play-mode', ['home', 'practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].includes(tab));
       { const tb = document.getElementById('tab-' + tab + '-btn'), cur = document.getElementById('nav-current'); if (tb && cur) cur.textContent = tb.textContent.trim(); }
       if (tab === 'sg') sgSetup();
       if (tab === 'cz') czSetup();
@@ -2659,6 +2727,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function pfxFinish() {
       const g = pfx; g.phase = 'done'; clearInterval(g.timer); pfxShow('pfx-results');
       const ok = g.qs.filter(q => q.ok).length;
+      lwgGame('Prefix and Suffix', ok, g.n, 4);
       $('pfx-results').innerHTML = `
         <h3>Your score: ${ok} out of ${g.n}</h3>
         ${g.asked > g.n ? `<p class="origin">You asked for ${g.asked} questions, but only ${g.n} entr${g.n === 1 ? 'y is' : 'ies are'} in your bank for this choice.</p>` : ''}
@@ -3136,7 +3205,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       clearInterval(g.timer); g.phase = 'fb';
       const q = g.cur, ans = $('sg-in').value.trim(), named = sgAnswerEmotions(ans), ok = named.some(e => q.accepted.includes(e));
       g.results.push({ sentence: q.sentence, accepted: q.accepted, ans, ok, ai: q.ai, hl: q.hl, phrase: q.phrase });
-      if (!ok) logWrong('Show not Tell game: Detect the feeling', q.sentence, ans, q.accepted.join(' / '));
+      if (!ok) logWrong('Show not Tell game: Detect the feeling', q.sentence, ans, q.accepted.join(' / ')); else lwg(5, 'Correct!', { game: 'Show not Tell game' });
       sgHistAdd('p', q.phrase); if (!q.ai && !q.local) sgHistAdd('s', q.sentence);
       const box = document.querySelector('#sg-stage .sg-phrase'); if (box) box.innerHTML = sgMarked(q.sentence, q.hl);
       $('sg-in').disabled = true; document.querySelector('#sg-form button').disabled = true;
@@ -3355,8 +3424,9 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       const sugg = (A && Array.isArray(A.suggestions) && A.suggestions.length ? A.suggestions.map(String) : CATS.filter(([k]) => S[k].score != null && S[k].score <= 3).sort((a, b) => S[a[0]].score - S[b[0]].score).slice(0, 4).map(([k]) => NV_TIPS[k]));
       const summary = A && A.summary ? String(A.summary) : !scored.length ? 'The skills you chose need an AI to judge. Connect Claude or Llama to have them assessed.' : (scored.length && total / (scored.length * 5) >= 0.8 ? 'A strong piece of writing with most of the skills in place.' : total / (scored.length * 5) >= 0.55 ? 'A good start. A few skills below need more work.' : 'There is plenty of room to grow. Work on the lowest scores first.');
       const hasErr = issues.some(i => i.type === 'error'), hasWarn = issues.some(i => i.type === 'warning');
-      const badge = hasErr ? ['Corrections Needed', '#fef2f2; color:#991b1b'] : hasWarn ? ['Suggestions', '#fffbeb; color:#92400e'] : ['Looks Good!', '#f0fdf4; color:#166534'];
+      const badge = hasErr ? ['Nearly there! Let\'s fix a few things', '#fef2f2; color:#991b1b'] : hasWarn ? ['Good start! Here are some ideas', '#fffbeb; color:#92400e'] : ['Brilliant! Looks great', '#f0fdf4; color:#166534'];
       nv.corrected = corrected;
+      if (!hasErr && !hasWarn) lwg(8, 'Looks great!', { once: 'good|' + String(text || '').toLowerCase().slice(0, 200) });
       out.innerHTML = `<div class="analysis-container">
         <div class="analysis-header"><h3>Your Story Score</h3><span class="badge" style="background-color:${badge[1]}">${badge[0]}</span></div>
         <p style="font-size:1.25rem; font-weight:700; margin:0.4rem 0;">${total} out of ${scored.length * 5}${scored.length < CATS.length ? ` <span class="idiom-def">(${CATS.length - scored.length} skill${CATS.length - scored.length === 1 ? '' : 's'} not scored)</span>` : ''}</p>
@@ -3546,6 +3616,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
         return { ok, shown: gap.shown, typed, w: gap.w };
       });
       const right = rows.filter(r => r.ok).length;
+      lwgGame('Cloze', right, rows.length, 4);
       $('cz-check').disabled = true;
       $('cz-result').innerHTML = `<h3 style="margin-top:1.25rem;">Your score: ${right} out of ${rows.length} words (${okLetters} of ${boxes.length} missing letters)</h3>
         <ul style="list-style:none; padding:0;">${rows.map(r => `<li style="margin:0.5rem 0;"><span class="${r.ok ? 'sg-ok' : 'sg-bad'}">${r.ok ? '✅' : '❌'}</span> <strong>${esc(r.shown)}</strong>${r.ok ? '' : ` <span class="origin">(you wrote ${esc(r.typed)})</span>`}<div class="idiom-def">${esc(r.w.definition || '')}</div></li>`).join('')}</ul>
@@ -3576,7 +3647,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       clearInterval(g.timer); g.phase = 'fb';
       const it = g.items[g.i], ans = $('sg-in').value.trim(), named = sgAnswerEmotions(ans), ok = named.some(e => it.emotions.includes(e));
       g.results.push({ text: it.text, ans, ok, emotions: it.emotions, timedOut: !!timedOut && !ans });
-      if (!ok) logWrong('Show not Tell game: Inferring emotion', it.text, ans, it.emotions.join(' / '));
+      if (!ok) logWrong('Show not Tell game: Inferring emotion', it.text, ans, it.emotions.join(' / ')); else lwg(5, 'Correct!', { game: 'Show not Tell game' });
       $('sg-in').disabled = true; document.querySelector('#sg-form button').disabled = true;
       const right = it.emotions.map(e => `<strong>${esc(e)}</strong>`).join(' or ');
       $('sg-fb').innerHTML = `<p style="margin-top:1rem;" class="${ok ? 'sg-ok' : 'sg-bad'}">${ok ? '✓ Correct!' : (timedOut && !ans ? '⏰ Time is up.' : '✗ Not quite.')}</p>
@@ -3595,6 +3666,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       if (sg !== g) return;
       const matched = res.marks.filter(m => m.v === 'match').length + res.marks.filter(m => m.v === 'close').length * 0.5;
       g.results.push({ emotion: em, marks: res.marks, matched, refs, ai: res.ai }); g.phase = 'fb';
+      if (matched > 0) lwg(Math.round(matched * 3), 'Great phrases!', { game: 'Show not Tell game' });
       res.marks.filter(m => m.v === 'no' || m.v === 'telling').forEach(m => logWrong('Show not Tell game: Show not Tell', em, m.text, (m.v === 'telling' ? 'Telling, not showing. ' : 'Not close. ') + (m.comment || '')));
       const icon = { match: '✓', close: '≈', no: '✗', telling: '⚠' }, cls = { match: 'sg-ok', close: '', no: 'sg-bad', telling: 'sg-bad' }, word = { match: 'Good match', close: 'Close', no: 'Not close', telling: 'Telling, not showing' };
       $('sg-fb').innerHTML = `<p style="margin-top:1rem;"><strong>${matched % 1 ? matched.toFixed(1) : matched}</strong> point${matched === 1 ? '' : 's'} from ${res.marks.length} phrase${res.marks.length === 1 ? '' : 's'} (match = 1, close = ½).</p>
@@ -3736,6 +3808,8 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       if (practiseAnyOf || synTask) return "Let's practise: Antonym and Synonym sentence";
       return { words: "Let's practise: Words", idioms: "Let's practise: Idioms", openers: "Let's practise: Openers", sntp: "Let's practise: Show not Tell", sensep: "Let's practise: Sensory writing", novel: "Let's practise: Nifty Novelist" }[practiseMode] || "Let's practise";
     }
+    function lwg() { try { return window.LWG ? LWG.award.apply(LWG, arguments) : 0; } catch (e) { return 0; } }   // game points (never breaks the app)
+    function lwgGame() { try { return window.LWG ? LWG.game.apply(LWG, arguments) : 0; } catch (e) { return 0; } }
     function logPractice(items, sentence) {   // one record per practice; checking or saving again updates its sentence
       if (!items || !items.length || !sentence) return;
       const by = k => items.filter(i => i.kind === k).map(i => i.word);
@@ -3747,7 +3821,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       };
       const list = getRecords(), arr = practiseItems, id = arr && arr._rec, k = id ? list.findIndex(r => r.id === id) : -1;
       if (k >= 0) { list[k] = { ...list[k], sentence, game: rec.game }; }
-      else { rec.id = 'r' + now.getTime() + Math.floor(Math.random() * 1000); list.push(rec); if (arr) arr._rec = rec.id; }
+      else { rec.id = 'r' + now.getTime() + Math.floor(Math.random() * 1000); list.push(rec); if (arr) arr._rec = rec.id; lwg(/Nifty/.test(rec.game) ? 15 : 6, 'Sentence checked', { game: 'Writing practice' }); }
       setRecords(list.slice(-2000));
     }
     function renderRecords() {
@@ -3781,8 +3855,14 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       d.log[day] = d.log[day] || {};
       const list = d.log[day][k] = d.log[day][k] || [];
       const sig = items.map(i => i.word.toLowerCase()).join('+') + '|' + sentence.toLowerCase().replace(/\s+/g, ' ').trim();
-      if (!list.includes(sig)) { list.push(sig); goalSave(d); }
+      let fresh = false;
+      if (!list.includes(sig)) { list.push(sig); goalSave(d); fresh = true; }
       renderGoalBar();
+      if (fresh) {
+        lwg(10, 'Sentence saved', { stat: 'sent', game: 'Writing practice' });
+        const pr0 = goalProgress(), tot0 = pr0.reduce((n, p) => n + p.target, 0);
+        if (tot0 > 0 && pr0.every(p => p.done >= p.target)) lwg(25, 'Daily goal complete!', { once: 'goal-' + day, stat: 'goalDays' });
+      }
       const p = goalProgress().find(x => x.k === k);
       return p.target ? `${GOAL_NAMES[k]} today: ${p.done}/${p.target}${p.done >= p.target ? ' ✓' : ''}` : '';
     }
@@ -4031,6 +4111,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function finishDictation() {
       if (dict.paper) return finishPaperDictation();
       const r = dict.results, ok = r.filter(x => x.status === 'correct').length;
+      lwgGame('Hear and write', ok, r.length, 5);
       const icon = { correct: '✅', wrong: '❌', timeout: '⏱️' }, label = { correct: 'Correct', wrong: 'Incorrect', timeout: 'Time up' };
       dict = null; if ('speechSynthesis' in window) speechSynthesis.cancel();
       $('hear-test').style.display = 'none';
@@ -4194,6 +4275,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function finishCompound() {
       const g = cmp; g.phase = 'done'; cmpLast = g;
       const ok = g.results.filter(r => r.status === 'correct').length, icon = { correct: '✅', wrong: '❌', timeout: '⏱️' };
+      lwgGame('Compound Match', ok, g.results.length, 5);
       const opt = (v, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${v === 'compound' ? 'Compound word' : 'Part of a compound'}</option>`;
       const row = (w, role, checked) => `<label class="cmp-pick"><input type="checkbox" class="cmp-chk" data-word="${esc(w)}" ${checked ? 'checked' : ''} onchange="cmpCount()"><span>${esc(w)}</span><select class="cmp-role" title="Add as">${opt('compound', role)}${opt('part', role)}</select></label>`;
       cmpShow('cmp-results');
@@ -4524,6 +4606,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function synFinish() {
       const g = syn; g.phase = 'done'; synLast = g; synShow('syn-results');
       const right = g.qs.reduce((n, q) => n + q.correct.length, 0), asked = g.qs.reduce((n, q) => n + q.entered.length, 0);
+      lwgGame('Antonym and Synonym', right, asked, 3);
       $('syn-results').innerHTML = `
         <h3>Result sheet: ${right} correct ${synNoun(g)}${right === 1 ? '' : 's'} from ${asked} answer${asked === 1 ? '' : 's'} entered</h3>
         <p class="origin" style="margin-top:0;">${g.noSent ? 'Wrong answers come with suggestions from the dictionary.' : 'Wrong answers come with suggestions from the dictionary. Each sentence is checked, and you can improve it and save it as the exemplar for the word.'}</p>
@@ -4778,6 +4861,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function homFinish() {
       const g = hom; g.phase = 'done'; homLast = g; homShow('hom-results');
       const c = { correct: 0, partial: 0, incorrect: 0 }; g.qs.forEach(q => c[q.result.verdict]++);
+      lwgGame('Homograph', c.correct, g.qs.length, 5);
       $('hom-results').innerHTML = `
         <h3>Result sheet: ${c.correct} of ${g.qs.length} with two different meanings</h3>
         <p class="origin" style="margin-top:0;">✅ ${c.correct} complete · 🟡 ${c.partial} one meaning · ❌ ${c.incorrect} to review. Each word shows the dictionary meanings and a suggestion.</p>
@@ -5456,7 +5540,8 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       catch { corrected = localRules(base).corrected; }
       feedbackState = { corrected, better: A ? (A.better_version || '') : '' };
       const hasErr = issues.some(i => i.type === 'error'), hasWarn = issues.some(i => i.type === 'warning');
-      const badge = hasErr ? ['Corrections Needed', '#fef2f2; color:#991b1b'] : hasWarn ? ['Suggestions', '#fffbeb; color:#92400e'] : ['Looks Good!', '#f0fdf4; color:#166534'];
+      const badge = hasErr ? ['Nearly there! Let\'s fix a few things', '#fef2f2; color:#991b1b'] : hasWarn ? ['Good start! Here are some ideas', '#fffbeb; color:#92400e'] : ['Brilliant! Looks great', '#f0fdf4; color:#166534'];
+      if (!hasErr && !hasWarn) lwg(8, 'Looks great!', { once: 'good|' + text.toLowerCase().slice(0, 200) });
       const eng = aiEngine(), hasC = !!localStorage.getItem(AI_KEY), llc = llamaConfig();
       const claudeBox = `<div class="fb-key"><strong>Claude</strong><p style="margin:0.4rem 0 0.75rem">Checks grammar, spelling, punctuation, logic and context. Add an Anthropic API key (stored only in this browser).</p><div style="display:flex; gap:0.5rem"><input type="password" id="ai-key-input" placeholder="sk-ant-..."><button onclick="saveAiKey()">Save & re-check</button></div></div>`;
       const llamaBox = `<div class="fb-key"><strong>Llama 3.2</strong><p style="margin:0.4rem 0 0.75rem">Pick a service, paste its API key and save. Online services need no software on your computer. Ollama runs free on your own computer but needs the <code>OLLAMA_ORIGINS</code> setting.</p><div style="display:flex; flex-direction:column; gap:0.5rem"><select id="llama-preset" onchange="applyLlamaPreset(this.value)"><option value="openrouter">OpenRouter: Llama 3.2 3B (online, a tiny cost per check)</option><option value="together">Together AI: Llama 3.2 3B (online)</option><option value="groq">Groq: gpt-oss 20B (online, free tier, not Llama)</option><option value="ollama">Ollama on this computer: Llama 3.2 (free)</option></select><input type="text" id="llama-url" value="https://openrouter.ai/api/v1/chat/completions"><input type="text" id="llama-model" value="meta-llama/llama-3.2-3b-instruct"><input type="password" id="llama-key" placeholder="API key (only needed for online services)"><button onclick="saveLlama()">Save & re-check</button></div></div>`;
@@ -5550,6 +5635,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
           savedAt: new Date().toISOString()
         });
         saveSavedWords(words);
+        lwg(5, 'New word saved', { stat: 'words', game: 'Look up words' });
         showToast(`Saved "${currentResult.word}" to Word Bank`);
         
         const saveBtn = document.getElementById('save-btn');
@@ -5923,9 +6009,9 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     }
     var lwAccess = null;   // null = everything; otherwise the list of ticked features
     function accAllowed(f) { return lwAccess == null || lwAccess.includes(f); }   // also true while the page is still loading (lwAccess not yet set)
-    function tabAllowed(t) { return accAllowed('tab:' + t); }
+    function tabAllowed(t) { return t === 'home' || accAllowed('tab:' + t); }   // Home is always available
     function bankAllowed(b) { return accAllowed('bank:' + b); }
-    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); updatePractiseModes(); renderGoalBar(); fillGoalForm(); }
+    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); updatePractiseModes(); renderGoalBar(); fillGoalForm(); if (window.LWG && document.body.classList.contains('on-home')) LWG.renderHome(); }
     function applyAccess() {
       const el = id => document.getElementById(id);
       document.body.classList.toggle('no-banks', !ACC_BANKS.some(bankAllowed));
@@ -5933,17 +6019,207 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       ACC_BANKS.forEach(k => { const b = el('bank-tab-' + k); if (b) b.style.display = bankAllowed(k) ? '' : 'none'; });
       ['learn', 'play', 'admin'].forEach(g => { const n = el('nav-group-' + g); n.style.display = [...n.querySelectorAll('.side-btn')].some(b => b.style.display !== 'none') ? '' : 'none'; });
       let none = el('acc-none');
-      const first = ACC_TABS.find(tabAllowed), cur = ACC_TABS.find(t => { const v = el(t + '-view'); return v && v.style.display === 'block'; });
+      const first = ACC_TABS.find(tabAllowed), cur = ['home'].concat(ACC_TABS).find(t => { const v = el(t + '-view'); return v && v.style.display === 'block'; });
       if (!first) {
-        ACC_TABS.forEach(t => { const v = el(t + '-view'); if (v) v.style.display = 'none'; });
+        ['home'].concat(ACC_TABS).forEach(t => { const v = el(t + '-view'); if (v) v.style.display = 'none'; });
         if (!none) { none = document.createElement('div'); none.id = 'acc-none'; none.className = 'acc-none'; none.textContent = 'Nothing has been switched on for your account yet. Please ask your teacher or the admin.'; document.querySelector('main').prepend(none); }
         none.style.display = ''; return;
       }
       if (none) none.style.display = 'none';
-      if (!cur || !tabAllowed(cur)) switchTab(first);
+      if (!cur || (cur !== 'home' && !tabAllowed(cur))) switchTab(first);
       const bk = ACC_BANKS.find(b => { const p = el(ACC_PANEL[b]); return p && p.classList.contains('active'); });
       if (!bk || !bankAllowed(bk)) { const nb = ACC_BANKS.find(bankAllowed); if (nb) showBank(nb); }
     }
+  </script>
+
+
+  <!-- ===== Game layer: XP, levels, streak, badges, sounds and the Home screen (saved in the lets_write_game key, so it backs up and syncs with the rest) ===== -->
+  <script>
+  (function () {
+    'use strict';
+    var KEY = 'lets_write_game', SND = 'lw_sound';   // lw_sound is a device setting and is not synced
+    var LEVELS = ['Word Sprout', 'Word Explorer', 'Word Collector', 'Sentence Starter', 'Sentence Smith', 'Story Spinner', 'Idiom Hunter', 'Story Wizard', 'Word Master', 'Legend'];
+    var MASCOTS = ['🥚', '🐣', '🐥', '🦊', '🦉', '🐲', '🦄', '🧙', '👑', '🌟'];
+    var need = function (L) { return 25 * (L - 1) * L; };   // XP needed to reach level L
+    function levelOf(xp) { var L = 1; while (xp >= need(L + 1)) L++; return L; }
+    function lname(L) { return L <= LEVELS.length ? LEVELS[L - 1] : 'Legend ' + (L - LEVELS.length + 1); }
+    function mascot(L) { return MASCOTS[Math.min(L, MASCOTS.length) - 1]; }
+    var BADGES = [
+      ['first-word', '📖', 'First word', 'Save a word to your Word Bank', function (g) { return g.stats.words >= 1; }],
+      ['words-10', '📚', 'Word collector', 'Save 10 words', function (g) { return g.stats.words >= 10; }],
+      ['words-50', '🏛️', 'Word hoarder', 'Save 50 words', function (g) { return g.stats.words >= 50; }],
+      ['first-sentence', '✏️', 'First sentence', 'Save your first sentence', function (g) { return g.stats.sent >= 1; }],
+      ['sentences-10', '🖋️', 'Sentence smith', 'Save 10 sentences', function (g) { return g.stats.sent >= 10; }],
+      ['sentences-50', '📜', 'Story spinner', 'Save 50 sentences', function (g) { return g.stats.sent >= 50; }],
+      ['streak-3', '🔥', 'On fire', '3 days in a row', function (g) { return g.streak.best >= 3; }],
+      ['streak-7', '🌋', 'Unstoppable', '7 days in a row', function (g) { return g.streak.best >= 7; }],
+      ['streak-30', '☄️', 'Legend streak', '30 days in a row', function (g) { return g.streak.best >= 30; }],
+      ['perfect', '🎯', 'Bullseye', 'Get every answer right in a game', function (g) { return g.stats.perfect >= 1; }],
+      ['perfect-5', '🏹', 'Sharp shooter', '5 perfect games', function (g) { return g.stats.perfect >= 5; }],
+      ['goal', '🏆', 'Goal getter', 'Finish a daily writing goal', function (g) { return g.stats.goalDays >= 1; }],
+      ['explorer', '🧭', 'Explorer', 'Try 5 different games', function (g) { return Object.keys(g.stats.games).length >= 5; }],
+      ['xp-500', '⭐', 'Rising star', 'Earn 500 XP', function (g) { return g.xp >= 500; }],
+      ['level-5', '🚀', 'Level 5', 'Reach level 5', function (g) { return levelOf(g.xp) >= 5; }]
+    ];
+    function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function dayNum(k) { var a = k.split('-'); return Math.round(Date.UTC(+a[0], +a[1] - 1, +a[2]) / 86400000); }
+    function norm(g) {
+      g = g && typeof g === 'object' ? g : {};
+      var st = g.streak || {}, sx = g.stats || {};
+      return { xp: Math.max(0, +g.xp || 0), log: g.log && typeof g.log === 'object' ? g.log : {},
+        streak: { last: st.last || '', count: +st.count || 0, best: +st.best || 0, freezes: Math.min(2, +st.freezes || 0) },
+        badges: g.badges && typeof g.badges === 'object' ? g.badges : {},
+        stats: { words: +sx.words || 0, sent: +sx.sent || 0, perfect: +sx.perfect || 0, goalDays: +sx.goalDays || 0, games: sx.games && typeof sx.games === 'object' ? sx.games : {} },
+        once: g.once && Array.isArray(g.once.list) ? g.once : { day: '', list: [] } };
+    }
+    function load() { try { return norm(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return norm({}); } }
+    function save(g) {
+      var keep = Object.keys(g.log).sort().slice(-45), l = {}; keep.forEach(function (k) { l[k] = g.log[k]; }); g.log = l;
+      try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {}
+    }
+    // streak: any activity counts; one missed day is covered by a freeze (earned every 7 days, up to 2)
+    function touchStreak(g) {
+      var t = dayKey(), s = g.streak, note = '';
+      if (s.last === t) return note;
+      if (!s.last) s.count = 1;
+      else {
+        var gap = dayNum(t) - dayNum(s.last);
+        if (gap === 1) s.count++;
+        else if (gap === 2 && s.freezes > 0) { s.freezes--; s.count++; note = 'Streak saved by a freeze ❄️'; }
+        else s.count = 1;
+      }
+      s.last = t; if (s.count > s.best) s.best = s.count;
+      if (s.count > 0 && s.count % 7 === 0 && s.freezes < 2) { s.freezes++; note = note || 'You earned a streak freeze ❄️'; }
+      return note;
+    }
+    function liveStreak(g) {   // what to show today: the streak only counts if you were active today or yesterday (or a freeze can cover it)
+      var s = g.streak; if (!s.last) return 0;
+      var gap = dayNum(dayKey()) - dayNum(s.last);
+      return gap <= 1 || (gap === 2 && s.freezes > 0) ? s.count : 0;
+    }
+    // ----- sound (tiny tones made in the browser, no files) -----
+    var actx = null;
+    function soundOn() { try { return localStorage.getItem(SND) !== '0'; } catch (e) { return true; } }
+    function tones(list) {
+      if (!soundOn()) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        var t = actx.currentTime;
+        list.forEach(function (n, i) {
+          var o = actx.createOscillator(), v = actx.createGain();
+          o.type = 'sine'; o.frequency.value = n; o.connect(v); v.connect(actx.destination);
+          var st = t + i * 0.11; v.gain.setValueAtTime(0.0001, st); v.gain.exponentialRampToValueAtTime(0.16, st + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, st + 0.22);
+          o.start(st); o.stop(st + 0.25);
+        });
+      } catch (e) {}
+    }
+    function paintSound() { var b = document.getElementById('lwg-snd'); if (b) { b.textContent = soundOn() ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(soundOn())); } }
+    function toggleSound() { try { localStorage.setItem(SND, soundOn() ? '0' : '1'); } catch (e) {} paintSound(); if (soundOn()) tones([660, 880]); }
+    // ----- pop-ups -----
+    var xpTimer = null, popTimer = null, queue = [];
+    function floatXP(txt) {
+      var e = document.getElementById('lwg-xp'); if (!e) return;
+      e.textContent = txt; e.classList.add('show'); clearTimeout(xpTimer); xpTimer = setTimeout(function () { e.classList.remove('show'); }, 2000);
+    }
+    function confetti() {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var em = ['🎉', '⭐', '✨', '🎊'];
+      for (var i = 0; i < 16; i++) { var c = document.createElement('span'); c.className = 'lwg-conf'; c.textContent = em[i % em.length]; c.style.left = Math.random() * 96 + 'vw'; c.style.animationDelay = Math.random() * 0.6 + 's'; document.body.appendChild(c); setTimeout((function (x) { return function () { x.remove(); }; })(c), 3200); }
+    }
+    function showPop(big, title, text) {
+      queue.push([big, title, text]); if (!document.getElementById('lwg-pop').classList.contains('show')) nextPop();
+    }
+    function nextPop() {
+      var q = queue.shift(), pop = document.getElementById('lwg-pop'); if (!q) { pop.classList.remove('show'); return; }
+      document.getElementById('lwg-pop-card').innerHTML = '<div class="big">' + q[0] + '</div><h2>' + q[1] + '</h2><p>' + q[2] + '</p><p style="font-size:0.8rem;color:#64748b;margin-top:0.6rem">Tap to continue</p>';
+      pop.classList.add('show'); confetti(); clearTimeout(popTimer); popTimer = setTimeout(nextPop, 3800);
+    }
+    function closePop() { clearTimeout(popTimer); nextPop(); }
+    // ----- awarding -----
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function award(pts, reason, o) {
+      o = o || {}; pts = Math.max(0, Math.round(pts)); if (!pts) return 0;
+      var g = load(), t = dayKey();
+      if (o.once) {
+        if (g.once.day !== t) g.once = { day: t, list: [] };
+        if (g.once.list.indexOf(o.once) >= 0) return 0;
+        g.once.list.push(o.once); if (g.once.list.length > 300) g.once.list.shift();
+      }
+      var before = levelOf(g.xp), had = {}; Object.keys(g.badges).forEach(function (k) { had[k] = 1; });
+      g.xp += pts; g.log[t] = (g.log[t] || 0) + pts;
+      if (o.stat) g.stats[o.stat] = (g.stats[o.stat] || 0) + (o.n || 1);
+      if (o.game) g.stats.games[o.game] = (g.stats.games[o.game] || 0) + 1;
+      if (o.perfect) g.stats.perfect++;
+      var note = touchStreak(g), got = [];
+      BADGES.forEach(function (b) { if (!g.badges[b[0]] && b[4](g)) { g.badges[b[0]] = t; got.push(b); } });
+      save(g);
+      var after = levelOf(g.xp);
+      floatXP('+' + pts + ' XP' + (reason ? ' · ' + reason : ''));
+      if (after > before) { tones([523, 659, 784, 1047]); showPop(mascot(after), 'Level ' + after + '!', 'You are now a <strong>' + esc(lname(after)) + '</strong>'); }
+      else if (got.length) tones([784, 988, 1175]);
+      else tones([880, 1175]);
+      got.forEach(function (b) { showPop(b[1], 'New badge!', '<strong>' + esc(b[2]) + '</strong><br>' + esc(b[3])); });
+      if (note) setTimeout(function () { floatXP(note); }, 2100);
+      paintChip(); if (document.body.classList.contains('on-home')) renderHome();
+      return pts;
+    }
+    // a finished game: points for each right answer, a bonus for a perfect score
+    function game(name, right, total, per) {
+      right = +right || 0; total = +total || 0;
+      var perfect = total > 0 && right === total, pts = right * per + (perfect ? 10 : 0) + 2;
+      return award(pts, name + ': ' + right + '/' + total + (perfect ? ' perfect!' : ''), { game: name, perfect: perfect });
+    }
+    // ----- header chip -----
+    function paintChip() {
+      var g = load(), L = levelOf(g.xp), s = liveStreak(g), b = document.getElementById('lwg-chip'); if (!b) return;
+      b.innerHTML = mascot(L) + ' <span class="lwg-chip-text">Lv ' + L + ' · ' + g.xp + ' XP</span>' + (s ? ' 🔥' + s : '');
+      b.title = lname(L) + ': ' + g.xp + ' XP' + (s ? ', ' + s + '-day streak' : '');
+    }
+    // ----- Home screen -----
+    var TILES = [
+      ['Learn', [['lookup', '🔎', 'Look up new words', 'vocab'], ['idiom', '💬', 'Input new idioms', 'write'], ['opener', '🚀', 'Input your Openers', 'write'], ['snt', '🎭', 'Show not Tell', 'write'], ['sense', '👃', 'Sensory Writing', 'write'], ['affix', '🧱', 'Prefix and Suffix', 'vocab']]],
+      ['Play', [['practise', '✍️', "Let's practise", 'write'], ['hear', '🎧', 'Hear and write', 'listen'], ['cz', '🧩', 'Cloze', 'listen'], ['compound', '🔗', 'Compound Match', 'vocab'], ['syn', '↔️', 'Antonym and Synonym', 'vocab'], ['hom', '🪞', 'Homograph', 'logic'], ['pfx', '🧬', 'Prefix and Suffix game', 'logic'], ['sg', '🕵️', 'Show not Tell game', 'write']]],
+      ['My progress', [['stats', '📊', 'Stats', 'me'], ['records', '📒', 'My Writing Records', 'me'], ['backup', '💾', 'Back up and restore', 'me']]]
+    ];
+    function renderHome() {
+      var box = document.getElementById('home-view'); if (!box) return;
+      var g = load(), L = levelOf(g.xp), cur = need(L), nxt = need(L + 1), pct = Math.min(100, Math.round((g.xp - cur) / (nxt - cur) * 100)), s = liveStreak(g);
+      var who = window.lwUser ? esc(window.lwUser) : 'there', allowed = function (t) { try { return tabAllowed(t); } catch (e) { return true; } };
+      var h = '<div class="lwg-hero"><div class="lwg-mascot" aria-hidden="true">' + mascot(L) + '</div><div class="lwg-hero-main"><h2>Hi ' + who + '!</h2><div class="lwg-lvl">Level ' + L + ' · ' + esc(lname(L)) + '</div>' +
+        '<div class="lwg-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to next level"><div style="width:' + pct + '%"></div></div>' +
+        '<div class="lwg-xp-line">' + g.xp + ' XP · ' + (nxt - g.xp) + ' to Level ' + (L + 1) + '</div></div>' +
+        '<div class="lwg-streak"><div class="n">🔥 ' + s + '</div><small>day streak</small>' + (g.streak.freezes ? '<small>❄️ × ' + g.streak.freezes + ' freeze' + (g.streak.freezes > 1 ? 's' : '') + '</small>' : '') + '</div></div>';
+      // today's mission (from the daily writing goal)
+      var pr = []; try { pr = goalProgress(); } catch (e) {}
+      var tot = pr.reduce(function (n, p) { return n + p.target; }, 0), done = pr.reduce(function (n, p) { return n + Math.min(p.done, p.target); }, 0);
+      h += '<div class="lwg-quest"><div class="q-main"><h3>🎯 Today\'s mission</h3>';
+      if (tot > 0) {
+        h += '<div class="goal-chips">' + pr.filter(function (p) { return p.target; }).map(function (p) { return '<span class="goal-chip' + (p.done >= p.target ? ' done' : '') + '">' + GOAL_NAMES[p.k] + ' ' + Math.min(p.done, 99) + '/' + p.target + (p.done >= p.target ? ' ✓' : '') + '</span>'; }).join('') + '</div>' +
+          '<div class="goal-track" style="margin-top:0.6rem"><div class="goal-fill" style="width:' + Math.round(done / tot * 100) + '%"></div></div>' +
+          '<p class="origin" style="margin:0.4rem 0 0">' + (done >= tot ? '🎉 Mission complete! Brilliant work today.' : (tot - done) + ' sentence' + (tot - done === 1 ? '' : 's') + ' to go. Finish them all for +25 XP.') + '</p>';
+      } else h += '<p class="origin" style="margin:0">Pick any game below and earn XP.</p>';
+      h += '</div>' + (tot > 0 && allowed('practise') ? '<button type="button" onclick="switchTab(\'practise\')">' + (done >= tot ? 'Keep practising' : 'Start now') + '</button>' : '') + '</div>';
+      // activity tiles
+      var any = false;
+      TILES.forEach(function (grp) {
+        var items = grp[1].filter(function (t) { return allowed(t[0]); }); if (!items.length) return; any = true;
+        h += '<div class="lwg-sec">' + grp[0] + '</div><div class="lwg-tiles">' + items.map(function (t) { return '<button type="button" class="lwg-tile ' + t[3] + '" onclick="switchTab(\'' + t[0] + '\')"><span class="em" aria-hidden="true">' + t[1] + '</span>' + esc(t[2]) + '</button>'; }).join('') + '</div>';
+      });
+      if (!any) h += '<p class="origin">Nothing has been switched on for your account yet. Please ask your teacher or the admin.</p>';
+      // badges
+      var n = Object.keys(g.badges).length;
+      h += '<div class="lwg-sec">🏅 My badges (' + n + ' of ' + BADGES.length + ')</div><div class="lwg-badges">' + BADGES.map(function (b) {
+        var on = !!g.badges[b[0]]; return '<div class="lwg-badge' + (on ? '' : ' locked') + '" title="' + esc(b[3]) + '"><span class="em" aria-hidden="true">' + (on ? b[1] : '🔒') + '</span>' + esc(b[2]) + '<small>' + esc(b[3]) + '</small></div>';
+      }).join('') + '</div>';
+      box.innerHTML = h;
+    }
+    window.LWG = { award: award, game: game, renderHome: renderHome, toggleSound: toggleSound, closePop: closePop, paint: paintChip };
+    window.lwGoHome = function () { try { switchTab('home'); } catch (e) {} };
+    paintSound(); paintChip();
+    // a new day (or a cloud copy) can change the numbers shown
+    setInterval(function () { paintChip(); if (document.body.classList.contains('on-home')) renderHome(); }, 60000);
+  })();
   </script>
 
   <!-- ===== Login, accounts and cloud save (Supabase, free plan only) ===== -->
@@ -6197,7 +6473,9 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     function unlock() {
       unlocked = true;
       window.lwSetAccess(me.access);
+      window.lwUser = me.username;
       document.body.classList.remove('lw-locked');
+      if (window.lwGoHome) window.lwGoHome();
       el('lw-userbar').hidden = false;
       el('lw-who').textContent = me.username;
       el('lw-admin-btn').hidden = me.role !== 'admin';
