@@ -838,6 +838,18 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     .lwg-badge small { display: block; font-weight: 500; font-size: 0.72rem; margin-top: 0.15rem; }
     body.on-home #daily-goal { display: none !important; }
     .toast:not(.show) { transform: translateY(300%); }
+    button.lwg-link { background: none; color: var(--accent); padding: 0 0.4rem; font-size: 0.9rem; font-weight: 700; text-decoration: underline; min-height: 0; display: inline; }
+    .lwg-readme { max-width: 760px; font-size: 1.02rem; line-height: 1.6; }
+    .lwg-readme h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+    .lwg-readme h3 { font-size: 1.15rem; margin: 1.4rem 0 0.4rem; }
+    .lwg-readme p { margin: 0.3rem 0 0.6rem; }
+    .lwg-readme table { border-collapse: collapse; width: 100%; margin: 0.4rem 0 0.8rem; font-size: 0.95rem; }
+    .lwg-readme th, .lwg-readme td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+    .lwg-readme th { background: var(--accent-light); }
+    .lwg-readme td.num { white-space: nowrap; font-weight: 800; color: var(--lwg-orange); }
+    .lwg-readme .tip { background: #fff7d6; border: 2px solid #f5d76e; border-radius: 16px; padding: 0.7rem 1rem; margin: 0.8rem 0; }
+    .lwg-readme .got { color: var(--lwg-green); font-weight: 800; }
+
     @media (max-width: 700px) { .lwg-head .lwg-chip-text { display: none; } .lwg-tiles { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
@@ -956,6 +968,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     <nav class="card side-nav" id="side-nav" aria-label="Main menu">
       <button type="button" class="nav-toggle" id="nav-toggle" onclick="toggleNav()" aria-expanded="false">☰ Menu <span id="nav-current">Look up new words</span></button>
       <button type="button" class="side-btn" id="tab-home-btn" onclick="switchTab('home')">🏠 Home</button>
+      <button type="button" class="side-btn" id="tab-readme-btn" onclick="switchTab('readme')">📘 Readme</button>
       <div class="nav-group" id="nav-group-learn">
         <button type="button" class="nav-group-btn" onclick="toggleNavGroup('learn')" aria-expanded="true">RECORD and LEARN <span class="nav-caret">▾</span></button>
         <div class="nav-group-items">
@@ -993,6 +1006,8 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     <main class="card">
       <!-- Home: level, streak, today's mission, games and badges -->
       <div id="home-view" style="display: none;"></div>
+      <!-- Readme: how XP, levels, streaks and badges work (written for 8 to 13 year olds) -->
+      <div id="readme-view" style="display: none;"></div>
       <!-- Tab 1: Look up View -->
       <div id="lookup-view">
         <form class="search-box" id="search-form">
@@ -1103,7 +1118,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
               <label style="font-size:0.9rem;"><input type="radio" name="nv-src" value="manual" onchange="novelSrcChanged()"> I will choose the words myself</label>
             </div>
             <div id="nv-random">
-              <label style="font-size:0.85rem; color:var(--text-muted);">Groups of words (choose up to 3)<br>
+              <label id="nv-group-label" style="font-size:0.85rem; color:var(--text-muted);">Groups of words (choose up to 3)<br>
                 <select id="nv-group" class="bank-filter" style="margin:0.25rem 0; width:auto; max-width:300px;"></select>
                 <select id="nv-group2" class="bank-filter" style="margin:0.25rem 0; width:auto; max-width:300px;"></select>
                 <select id="nv-group3" class="bank-filter" style="margin:0.25rem 0; width:auto; max-width:300px;"></select></label>
@@ -1194,7 +1209,6 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
         <div id="hear-setup">
           <h3 style="margin-bottom: 0.4rem;">Hear and write</h3>
           <p class="origin" style="margin-top: 0;">You will hear a word from your Word Bank. Type it and click Next before the timer runs out; then the next word is chosen.</p>
-          <p class="origin" id="hear-voice" style="margin-top: 0;"></p>
           <div style="margin-top: 1.25rem;">
             <label style="font-size: 0.9rem; color: var(--text-muted);">Groups of words to test (choose up to 3)<br><select id="hear-group" class="bank-filter" style="margin: 0.3rem 0 0.3rem; max-width: 420px;"></select><br><select id="hear-group2" class="bank-filter" style="margin: 0 0 0.3rem; max-width: 420px;"></select><br><select id="hear-group3" class="bank-filter" style="margin: 0 0 0.6rem; max-width: 420px;"></select></label>
             <label style="display: block; font-size: 0.9rem; margin-bottom: 0.4rem;"><input type="checkbox" id="hear-all" onchange="document.getElementById('hear-count').disabled = this.checked"> Test all the words in this group, in random order</label>
@@ -1318,7 +1332,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       <div id="compound-view" style="display: none;">
         <div id="cmp-setup">
           <h3 style="margin-bottom: 0.4rem;">Compound Match</h3>
-          <p class="origin" style="margin-top: 0;">Each question shows two groups of three words. Pick one word from each group to build a real compound word (for example sun + light = sunlight) before the timer runs out. The compounds are pitched at UK Year 5 to Year 8 level (useful for 11+ and 13+ entrance exam preparation), every part is a word with its own meaning, and each one is checked in the online dictionary.</p>
+          <p class="origin" style="margin-top: 0;">Each question shows two groups of three words. Pick one word from each group to build a real compound word (for example sun + light = sunlight) before the timer runs out. Every part is a word with its own meaning, and each one is checked in the online dictionary.</p>
           <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; margin: 1.25rem 0 0.75rem;">
             <label style="font-size: 0.9rem; color: var(--text-muted);">Number of questions<br><input type="number" id="cmp-count" min="1" max="20" value="5"></label>
             <label style="font-size: 0.9rem; color: var(--text-muted);">Seconds per question<br><input type="number" id="cmp-seconds" min="5" max="120" value="15"></label>
@@ -1679,12 +1693,13 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     // Tab Switcher
     function switchTab(tab) {
       if (!tabAllowed(tab)) { showToast('That part is switched off for your account.'); return; }
-      ['home', 'lookup', 'snt', 'sense', 'affix', 'practise', 'idiom', 'opener', 'hear', 'stats', 'records', 'backup', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].forEach(t => {
+      ['home', 'readme', 'lookup', 'snt', 'sense', 'affix', 'practise', 'idiom', 'opener', 'hear', 'stats', 'records', 'backup', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].forEach(t => {
         document.getElementById(t + '-view').style.display = t === tab ? 'block' : 'none';
         document.getElementById('tab-' + t + '-btn').classList.toggle('active', t === tab);
       });
       document.body.classList.toggle('on-home', tab === 'home');
       if (tab === 'home' && window.LWG) LWG.renderHome();
+      if (tab === 'readme' && window.LWG) LWG.renderReadme();
       if (tab !== 'hear') leaveHear();
       if (tab !== 'compound') leaveCompound();
       if (tab !== 'syn' && !(tab === 'practise' && synTask)) leaveSyn();
@@ -1702,7 +1717,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       if (tab === 'affix') renderAffix();
       if (tab === 'pfx' && !pfx) pfxSetup();
       toggleNav(false); toggleBanks(false);
-      document.body.classList.toggle('play-mode', ['home', 'practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].includes(tab));
+      document.body.classList.toggle('play-mode', ['home', 'readme', 'practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz'].includes(tab));
       { const tb = document.getElementById('tab-' + tab + '-btn'), cur = document.getElementById('nav-current'); if (tb && cur) cur.textContent = tb.textContent.trim(); }
       if (tab === 'sg') sgSetup();
       if (tab === 'cz') czSetup();
@@ -3252,6 +3267,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       $('nv-group').innerHTML = defs.map(d => `<option value="${d.k}">${d.label} (${d.n})</option>`).join('');
       [2, 3].forEach(n => { $('nv-group' + n).innerHTML = '<option value="">+ Add another group (optional)</option>' + defs.filter(d => d.k !== 'all').map(d => `<option value="${d.k}">${d.label} (${d.n})</option>`).join(''); });
       ids.forEach((id, i) => { $(id).value = defs.some(d => d.k === cur[i]) ? cur[i] : (i === 0 ? 'all' : ''); });
+      applyGroupChoice();
     }
     function novelSrcChanged() {
       const manual = document.querySelector('input[name="nv-src"]:checked').value === 'manual';
@@ -3981,7 +3997,6 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       $('hear-miss-n').textContent = tg; $('hear-retest-row').style.display = tg ? '' : 'none';
       $('hear-hw-n').textContent = hw; $('hear-retest-hw-row').style.display = hw ? '' : 'none';
       const nx = getSavedWords().filter(w => w.retestNext).length; $('hear-next-n').textContent = nx; $('hear-next-s').style.display = nx === 1 ? 'none' : ''; $('hear-next-row').style.display = nx ? '' : 'none';
-      $('hear-voice').textContent = 'Voice: same as Dictionary look up (recorded pronunciation where available, otherwise the device\'s female voice).';
     }
     function markRetest(words, flag) {   // "Re-test this word next time": kept on the word until it has been asked in a test
       const bank = getSavedWords(), set = new Set(words.map(w => w.toLowerCase())); let changed = false;
@@ -5054,7 +5069,8 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
         e.innerHTML = '<option value="">+ Add another group (optional)</option>' + defs.filter(d => d.k !== 'all').map(d => `<option value="${d.k}">${d.label} (${d.n})</option>`).join('');
         if (cur && !defs.some(d => d.k === cur)) practiseExtra[n - 2] = ''; e.value = practiseExtra[n - 2];
       });
-      document.getElementById('practise-group-label').style.display = practiseMode === 'words' ? '' : 'none';
+      document.getElementById('practise-group-label').style.display = practiseMode === 'words' && optAllowed('groups') ? '' : 'none';
+      if (!optAllowed('groups')) applyGroupChoice();
       document.getElementById('practise-qcount-label').style.display = practiseTask !== 'sentence' ? '' : 'none';
     }
     function setPractiseGroup(i, v) { if (i === 0) practiseGroup = v; else practiseExtra[i - 1] = v; newQuizSession(); pickRandomWord(); }
@@ -5988,13 +6004,25 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       { id: 'learn', label: 'Record and Learn', items: [['tab:lookup', 'Look up new words'], ['tab:snt', 'Show not Tell'], ['tab:sense', 'Sensory Writing'], ['tab:affix', 'Prefix and Suffix'], ['tab:idiom', 'Input new idioms'], ['tab:opener', 'Input your Openers']] },
       { id: 'play', label: 'Practice and Play', items: [['tab:practise', "Let's practise"], ['tab:hear', 'Hear and write'], ['tab:compound', 'Compound Match'], ['tab:syn', 'Antonym and Synonym'], ['tab:hom', 'Homograph'], ['tab:pfx', 'Prefix and Suffix (game)'], ['tab:sg', 'Show not Tell game'], ['tab:cz', 'Cloze']] },
       { id: 'banks', label: 'Banks', items: [['bank:words', 'Word Bank'], ['bank:retry', "Let's try again"], ['bank:openers', 'Bank of Openers'], ['bank:idioms', 'Bank of Idiom'], ['bank:snt', 'Show not Tell Bank'], ['bank:sense', 'Bank of Sensory Writing'], ['bank:affix', 'Bank of Prefix and Suffix'], ['bank:cloze', 'Cloze Bank']] },
+      { id: 'popts', label: "Let's practise options", neg: true, items: [['no:groups', 'Choice of groups of words (choose up to 3)'], ['no:novel', 'Nifty Novelist']] },
       { id: 'admin', label: 'Admin tools', items: [['tab:stats', 'Stats'], ['tab:records', 'My Writing Records'], ['tab:backup', 'Back up and restore']] }
     ];
     var ACC_TABS = ['lookup', 'snt', 'sense', 'affix', 'idiom', 'opener', 'practise', 'hear', 'compound', 'syn', 'hom', 'pfx', 'sg', 'cz', 'stats', 'records', 'backup'];
     var ACC_BANKS = ['words', 'retry', 'openers', 'idioms', 'snt', 'sense', 'affix', 'cloze'];
     var ACC_PANEL = { words: 'word-bank-card', retry: 'retry-bank', cloze: 'cloze-bank', openers: 'opener-bank', idioms: 'idiom-bank', snt: 'snt-bank', sense: 'sense-bank', affix: 'affix-bank' };
     var PRACTISE_NEEDS = { words: ['tab:lookup'], idioms: ['tab:idiom'], openers: ['tab:opener'], sntp: ['tab:snt'], sensep: ['tab:sense'], novel: ['tab:lookup', 'tab:idiom', 'tab:snt'] };   // Nifty Novelist draws on words, idioms and Show not Tell phrases, so any one is enough
-    function practiseModeAllowed(m) { return (PRACTISE_NEEDS[m] || []).some(accAllowed); }
+    function optAllowed(o) { return lwAccess == null || !lwAccess.includes('no:' + o); }   // Let's practise options: on unless the admin switched them off
+    function practiseModeAllowed(m) { if (m === 'novel' && !optAllowed('novel')) return false; return (PRACTISE_NEEDS[m] || []).some(accAllowed); }
+    function applyGroupChoice() {   // hide the "groups of words" choice when the admin switched it off; words then come from the whole Word Bank
+      const ok = optAllowed('groups'), gl = document.getElementById('nv-group-label');
+      if (!ok) {
+        practiseGroup = 'all'; practiseExtra = ['', ''];
+        ['practise-group', 'nv-group'].forEach(id => { const e = document.getElementById(id); if (e && [...e.options].some(o => o.value === 'all')) e.value = 'all'; });
+        ['practise-group2', 'practise-group3', 'nv-group2', 'nv-group3'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      }
+      if (gl) gl.style.display = ok ? '' : 'none';
+      const pl = document.getElementById('practise-group-label'); if (pl && !ok) pl.style.display = 'none';
+    }
     function updatePractiseModes() {
       const list = Object.keys(PRACTISE_NEEDS), ok = list.filter(practiseModeAllowed);
       list.forEach(m => { const b = document.getElementById('mode-' + m + '-btn'); if (b) b.style.display = ok.includes(m) ? '' : 'none'; });
@@ -6009,9 +6037,9 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
     }
     var lwAccess = null;   // null = everything; otherwise the list of ticked features
     function accAllowed(f) { return lwAccess == null || lwAccess.includes(f); }   // also true while the page is still loading (lwAccess not yet set)
-    function tabAllowed(t) { return t === 'home' || accAllowed('tab:' + t); }   // Home is always available
+    function tabAllowed(t) { return t === 'home' || t === 'readme' || accAllowed('tab:' + t); }   // Home and Readme are always available
     function bankAllowed(b) { return accAllowed('bank:' + b); }
-    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); updatePractiseModes(); renderGoalBar(); fillGoalForm(); if (window.LWG && document.body.classList.contains('on-home')) LWG.renderHome(); }
+    function lwSetAccess(list) { lwAccess = Array.isArray(list) ? list : null; applyAccess(); updatePractiseModes(); applyGroupChoice(); renderGoalBar(); fillGoalForm(); if (window.LWG && document.body.classList.contains('on-home')) LWG.renderHome(); }
     function applyAccess() {
       const el = id => document.getElementById(id);
       document.body.classList.toggle('no-banks', !ACC_BANKS.some(bankAllowed));
@@ -6019,14 +6047,14 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       ACC_BANKS.forEach(k => { const b = el('bank-tab-' + k); if (b) b.style.display = bankAllowed(k) ? '' : 'none'; });
       ['learn', 'play', 'admin'].forEach(g => { const n = el('nav-group-' + g); n.style.display = [...n.querySelectorAll('.side-btn')].some(b => b.style.display !== 'none') ? '' : 'none'; });
       let none = el('acc-none');
-      const first = ACC_TABS.find(tabAllowed), cur = ['home'].concat(ACC_TABS).find(t => { const v = el(t + '-view'); return v && v.style.display === 'block'; });
+      const first = ACC_TABS.find(tabAllowed), cur = ['home', 'readme'].concat(ACC_TABS).find(t => { const v = el(t + '-view'); return v && v.style.display === 'block'; });
       if (!first) {
-        ['home'].concat(ACC_TABS).forEach(t => { const v = el(t + '-view'); if (v) v.style.display = 'none'; });
+        ['home', 'readme'].concat(ACC_TABS).forEach(t => { const v = el(t + '-view'); if (v) v.style.display = 'none'; });
         if (!none) { none = document.createElement('div'); none.id = 'acc-none'; none.className = 'acc-none'; none.textContent = 'Nothing has been switched on for your account yet. Please ask your teacher or the admin.'; document.querySelector('main').prepend(none); }
         none.style.display = ''; return;
       }
       if (none) none.style.display = 'none';
-      if (!cur || (cur !== 'home' && !tabAllowed(cur))) switchTab(first);
+      if (!cur || (cur !== 'home' && cur !== 'readme' && !tabAllowed(cur))) switchTab(first);
       const bk = ACC_BANKS.find(b => { const p = el(ACC_PANEL[b]); return p && p.classList.contains('active'); });
       if (!bk || !bankAllowed(bk)) { const nb = ACC_BANKS.find(bankAllowed); if (nb) showBank(nb); }
     }
@@ -6209,12 +6237,52 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
       if (!any) h += '<p class="origin">Nothing has been switched on for your account yet. Please ask your teacher or the admin.</p>';
       // badges
       var n = Object.keys(g.badges).length;
-      h += '<div class="lwg-sec">🏅 My badges (' + n + ' of ' + BADGES.length + ')</div><div class="lwg-badges">' + BADGES.map(function (b) {
+      h += '<div class="lwg-sec">🏅 My badges (' + n + ' of ' + BADGES.length + ') <button type="button" class="lwg-plain lwg-link" onclick="switchTab(\'readme\')">How do badges work?</button></div><div class="lwg-badges">' + BADGES.map(function (b) {
         var on = !!g.badges[b[0]]; return '<div class="lwg-badge' + (on ? '' : ' locked') + '" title="' + esc(b[3]) + '"><span class="em" aria-hidden="true">' + (on ? b[1] : '🔒') + '</span>' + esc(b[2]) + '<small>' + esc(b[3]) + '</small></div>';
       }).join('') + '</div>';
       box.innerHTML = h;
     }
-    window.LWG = { award: award, game: game, renderHome: renderHome, toggleSound: toggleSound, closePop: closePop, paint: paintChip };
+    // ----- Readme: how the rewards work, in simple words -----
+    function renderReadme() {
+      var box = document.getElementById('readme-view'); if (!box) return;
+      var g = load(), L = levelOf(g.xp), ok = function (t) { try { return tabAllowed(t); } catch (e) { return true; } };
+      var rows = function (list) { return list.filter(function (r) { return !r[2] || ok(r[2]); }).map(function (r) { return '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>'; }).join(''); };
+      var earn = rows([
+        ['🔎 Save a new word to your Word Bank', '+5 XP', 'lookup'],
+        ['✍️ Check a sentence you wrote', '+6 XP', 'practise'],
+        ['📚 Check your Nifty Novelist writing', '+15 XP', 'practise'],
+        ['💾 Save a sentence (each new sentence)', '+10 XP', 'practise'],
+        ['🌟 Your sentence gets "Brilliant! Looks great" (once for each sentence each day)', '+8 XP', 'practise'],
+        ['🎯 Finish everything in Today\'s mission', '+25 XP', 'practise']
+      ]);
+      var games = rows([
+        ['🎧 Hear and write', '+5 XP for each word right', 'hear'],
+        ['🔗 Compound Match', '+5 XP for each one right', 'compound'],
+        ['🪞 Homograph', '+5 XP for each one right', 'hom'],
+        ['🧩 Cloze', '+4 XP for each gap right', 'cz'],
+        ['🧬 Prefix and Suffix game', '+4 XP for each one right', 'pfx'],
+        ['↔️ Antonym and Synonym', '+3 XP for each word right', 'syn'],
+        ['🕵️ Show not Tell game', '+5 XP for each right answer, +3 XP for each good phrase', 'sg']
+      ]);
+      var lv = ''; for (var i = 1; i <= LEVELS.length; i++) lv += '<tr><td>' + mascot(i) + ' Level ' + i + (i === L ? ' <span class="got">← you are here</span>' : '') + '</td><td>' + esc(lname(i)) + '</td><td class="num">' + need(i) + ' XP</td></tr>';
+      var bd = BADGES.map(function (b) { var on = !!g.badges[b[0]]; return '<tr><td>' + b[1] + ' <strong>' + esc(b[2]) + '</strong></td><td>' + esc(b[3]) + '</td><td>' + (on ? '<span class="got">✓ Got it!</span>' : '🔒 Not yet') + '</td></tr>'; }).join('');
+      box.innerHTML = '<div class="lwg-readme">' +
+        '<h2>📘 How points, levels and badges work</h2>' +
+        '<p>Every time you learn a word or write a sentence, you earn <strong>XP</strong>. XP stands for "experience points". The more you practise, the more XP you get, and the higher your level goes!</p>' +
+        '<h3>⭐ How to earn XP</h3><table><tr><th>Do this</th><th>You get</th></tr>' + earn + '</table>' +
+        (games ? '<h3>🎮 XP in the games</h3><table><tr><th>Game</th><th>You get</th></tr>' + games + '</table><p>When you finish a game you always get <strong>+2 XP</strong> just for finishing. Get <strong>every answer right</strong> and you win a <strong>+10 XP</strong> perfect bonus! 🎯</p>' : '') +
+        '<h3>🚀 Levels</h3><p>When you collect enough XP, you go up a level. Your buddy at the top of the Home page grows up with you, from an egg 🥚 all the way to a star 🌟. You will see a big "Level up!" message when it happens.</p>' +
+        '<table><tr><th>Level</th><th>Name</th><th>XP needed</th></tr>' + lv + '</table><p>After Level 10 you keep going: Legend 2, Legend 3 and more!</p>' +
+        '<h3>🔥 Your streak</h3><p>Your streak counts how many days <strong>in a row</strong> you have practised. Do anything that earns XP, even just one word, and today counts. If you miss a day, your streak goes back to the start.</p>' +
+        '<p><strong>❄️ Streak freezes:</strong> every 7 days in a row you earn a freeze (you can keep up to 2). If you miss <strong>one</strong> day, a freeze is used up and your streak is saved. Missing two days in a row still ends the streak.</p>' +
+        '<h3>🏅 Badges</h3><p>Badges are special awards. Each one is for doing something special. Once you have a badge, you keep it forever. Here are all the badges and how to get them:</p>' +
+        '<table><tr><th>Badge</th><th>How to get it</th><th>You</th></tr>' + bd + '</table>' +
+        '<div class="tip"><strong>💡 Top tips</strong><br>• A little bit every day is better than a lot once a week. It keeps your 🔥 streak alive!<br>• Fix the mistakes the checker finds, then check again to get "Brilliant! Looks great" and +8 XP.<br>• Try lots of different games to win the 🧭 Explorer badge.<br>• Checking the same sentence again and again does not give extra XP. Writing new sentences does!</div>' +
+        '<h3>💾 Is my XP saved?</h3><p>Yes! Your XP, level, streak and badges are saved with your account, so they follow you when you log in on another computer or tablet.</p>' +
+        '<h3>🔊 Sounds</h3><p>The game plays little sounds when you earn XP. Tap the 🔊 button at the top to turn them off or on.</p>' +
+        '<p style="margin-top:1rem"><button type="button" onclick="switchTab(\'home\')">🏠 Back to Home</button></p></div>';
+    }
+    window.LWG = { award: award, game: game, renderHome: renderHome, renderReadme: renderReadme, toggleSound: toggleSound, closePop: closePop, paint: paintChip };
     window.lwGoHome = function () { try { switchTab('home'); } catch (e) {} };
     paintSound(); paintChip();
     // a new day (or a cloud copy) can change the numbers shown
@@ -6610,7 +6678,7 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
           toast(`${u.username} is now ${u.role}`);
         }));
         const accRow = h('tr', { hidden: true }, h('td', { colSpan: 4, class: 'lw-files' }));
-        const accLabel = () => 'Access' + (Array.isArray(u.access) ? ` (${u.access.length})` : '');
+        const accLabel = () => 'Access' + (Array.isArray(u.access) ? ` (${u.access.filter(f => !String(f).startsWith('no:')).length})` : '');
         const accBtn = (!accessReady || u.role === 'admin') ? '' : h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => { accRow.hidden = !accRow.hidden; if (!accRow.hidden) renderAccessEditor(u, accRow.firstChild, accBtn, accLabel); } }, accLabel());
         const filesRow = h('tr', { hidden: true }, h('td', { colSpan: 4, class: 'lw-files' }));
         const filesBtn = h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => run(async () => {
@@ -6642,17 +6710,18 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
         const none = h('button', { type: 'button', class: 'lw-btn lw-plain lw-small', onclick: () => { custom.checked = true; sync(); mine.forEach(b => { b.checked = false; }); } }, 'None');
         grid.append(h('div', { class: 'acc-grp' }, g.label, all, none));
         grid.append(h('div', { class: 'acc-grid' }, g.items.map(([f, n]) => {
-          const cb = h('input', { type: 'checkbox' }); cb.dataset.f = f; cb.checked = cur ? cur.includes(f) : true; boxes.push(cb); mine.push(cb);
+          const cb = h('input', { type: 'checkbox' }); cb.dataset.f = f; if (g.neg) cb.dataset.neg = '1';
+          cb.checked = cur ? (g.neg ? !cur.includes(f) : cur.includes(f)) : true; boxes.push(cb); mine.push(cb);
           return h('label', {}, cb, n);
         })));
       });
       const note = h('p', { class: 'lw-msg', role: 'status' });
       const save = h('button', { type: 'button', class: 'lw-btn lw-small', onclick: () => run(async () => {
-        const list = full.checked ? null : boxes.filter(b => b.checked).map(b => b.dataset.f);
+        const list = full.checked ? null : boxes.filter(b => b.dataset.neg ? !b.checked : b.checked).map(b => b.dataset.f);
         const { error } = await sb.rpc('set_access', { target: u.id, new_access: list });
         if (error) throw error;
         u.access = list; btn.textContent = label();
-        note.classList.add('lw-ok'); note.textContent = list === null ? `${u.username} can see everything.` : `Saved: ${u.username} can use ${list.length} thing(s). They see the change next time they log in or reload.`;
+        note.classList.add('lw-ok'); note.textContent = list === null ? `${u.username} can see everything.` : `Saved: ${u.username} can use ${list.filter(f => !f.startsWith('no:')).length} part(s) of the app. They see the change next time they log in or reload.`;
       }) }, 'Save access');
       cell.replaceChildren(
         h('label', { style: 'display:flex;gap:0.4rem;align-items:center;font-weight:600' }, full, `Everything (default) for ${u.username}`),
