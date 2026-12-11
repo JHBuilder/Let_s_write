@@ -1054,17 +1054,17 @@ Architected, Tested, and Maintained by: John Chi Hang Ho
             <button type="button" class="secondary mode-btn" id="mode-sensep-btn" onclick="setPractiseMode('sensep')">Practise sensory writing</button>
           </div>
           <div id="practise-filters" style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:0.75rem; align-items:flex-end;">
-            <label id="practise-group-label" style="font-size:0.85rem; color:var(--text-muted);">1. Groups of words (choose up to 3)<br>
+            <label id="practise-group-label" style="font-size:0.85rem; color:var(--text-muted);">Groups of words (choose up to 3)<br>
               <select id="practise-group" class="bank-filter" style="margin:0.25rem 0 0; width:auto; max-width:300px;" onchange="setPractiseGroup(0, this.value)"></select>
               <select id="practise-group2" class="bank-filter" style="margin:0.25rem 0 0; width:auto; max-width:300px;" onchange="setPractiseGroup(1, this.value)"></select>
               <select id="practise-group3" class="bank-filter" style="margin:0.25rem 0 0; width:auto; max-width:300px;" onchange="setPractiseGroup(2, this.value)"></select></label>
-            <label id="practise-task-label" style="font-size:0.85rem; color:var(--text-muted);">2. I want to practise<br>
+            <label id="practise-task-label" style="font-size:0.85rem; color:var(--text-muted);">I want to practise<br>
               <select id="practise-task" class="bank-filter" style="margin:0.25rem 0 0; width:auto;" onchange="setPractiseTask(this.value)">
                 <option value="sentence">Writing a sentence</option><option value="meaning">The meaning (words and idioms)</option><option value="pos">The part of speech (words only)</option>
               </select></label>
             <label id="practise-qcount-label" style="display:none; font-size:0.85rem; color:var(--text-muted);">Number of questions<br>
               <input type="number" id="practise-qcount" min="1" max="50" value="5" style="width:6rem; margin-top:0.25rem; padding:0.5rem; border:1px solid var(--border-color); border-radius:var(--radius);" onchange="setQuizCount()"></label>
-            <label style="font-size:0.85rem; color:var(--text-muted);">3. Entries added<br>
+            <label style="font-size:0.85rem; color:var(--text-muted);">Entries added<br>
               <select id="practise-range" class="bank-filter" style="margin:0.25rem 0 0; width:auto;" onchange="setPractiseRange(this.value)">
                 <option value="0">Any time</option><option value="1">In the last 1 day</option><option value="3">In the last 3 days</option><option value="7">In the last 7 days</option><option value="30">In the last 30 days</option>
               </select></label>
